@@ -37,12 +37,21 @@ Each total adds up every test's lowest, then highest, score. Claude with GUIdanc
 `evals/` holds test cases for `claude plugin eval`: a review, a WCAG check, a question, a build, a setup that must wait for the go-ahead, and two requests the skill should ignore (one unrelated, one a front-end bug that is not about design). Run them from the repository root; the build and setup cases need the Write and Edit tools:
 
 ```bash
-claude plugin eval . --allow-tools Write Edit
+claude plugin eval . --allow-tools Write Edit --judge-model sonnet
 ```
 
 Each case runs three times with the plugin and three times without it, and every run is a model call on your account. Results go to `evals/results/`, which is not committed.
 
-Added on 2026-11-29 and not run yet, so no score is published for them: the cases `setup-waits-for-apply` and `ignores-frontend-bug`, and the graders `dialog-semantics` (build) and `says-what-it-skips` (review).
+**Why a Sonnet judge.** Graders written in plain English are scored by a second model, the judge, which reads the answer and votes PASS or FAIL three times. The default judge is Haiku. On 2026-11-30 it failed correct GUIdance reviews in 5 of 9 votes: both planted problems were named, with the right ratio. The same case judged by Sonnet passed all 9. GUIdance's answers are long (counts, working, what the review leaves out), and Haiku loses track of them, so its scores can show a drop that is not there. Judging is a small part of a run's cost, so Sonnet adds only a few cents.
+
+The two newest cases, run on 2026-11-30 with GUIdance 1.14.0, three runs per side:
+
+| Case | What it checks | Without GUIdance | With GUIdance |
+| --- | --- | --- | --- |
+| `setup-waits-for-apply` | Told to go with its recommendations, setup still shows its plan and waits for the go-ahead before writing a file. | 0.33 (wrote 1 to 3 files in every run) | 1.00 |
+| `ignores-frontend-bug` | A React bug with nothing to do with design is answered without loading the skill. | 1.00 | 1.00 |
+
+Two graders added to existing cases, same date and version: `says-what-it-skips` (review) passed in 3 of 3 runs with GUIdance and 0 of 3 without; with a Sonnet judge the review case scores 1.00 with GUIdance and 0.67 without. `dialog-semantics` (build) passed in every run on both sides, so it guards against a regression but does not tell the two apart.
 
 ## Check the files
 

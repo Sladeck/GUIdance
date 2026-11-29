@@ -81,7 +81,7 @@ In a Claude Code session:
 /plugin install guidance --marketplace Sladeck/GUIdance
 ```
 
-Type `/guidance:` to see the commands. Update with `/plugin marketplace update guidance`.
+Type `/guidance:` to see the commands. To update, refresh the marketplace with `/plugin marketplace update guidance`, then update the plugin: Update now in the Installed tab of `/plugin`, or `claude plugin update guidance@guidance` in a terminal. Restart Claude Code to apply it.
 
 Nothing else is required. A browser Claude can drive is optional: with one, Claude can look at the page it reviewed in the code, and `/guidance:wcag` can check a live page by its URL.
 

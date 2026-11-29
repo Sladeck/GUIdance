@@ -29,3 +29,5 @@ A browser tool is optional and only for looking: if one is available and the pag
 ## 5. Report
 
 One numbered list in the format of `commands/report-format.md`, then the counts per severity, the three fixes with the most impact, and an offer of `/guidance fix`.
+
+Under the counts, one line on what this review leaves out, whatever the result: it checks GUIdance's rules, and many of WCAG's Level A and AA criteria have no rule (text alternatives, captions, headings and page structure, page language and title, status messages, among others), so no Hard finding does not mean no WCAG problem; `/guidance wcag` goes through all 55. Do not open `references/data/wcag-criteria.md` for this line.

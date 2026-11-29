@@ -17,7 +17,7 @@ Format of each rule in the section files: rule (severity) [source key + tier, se
 | 9 Errors | `references/rules/09-errors.md` | where errors show, wording, recovery |
 | 10 Destructive actions | `references/rules/10-destructive-actions.md` | undo, confirmations, button wording and defaults |
 | 11 Motion | `references/rules/11-motion.md` | durations, easing, reduced motion, flashing |
-| 12 Keyboard, focus and input | `references/rules/12-keyboard-focus-input.md` | focus indicators and their size, drag alternatives, consistent help, time limits, autoplay, toasts, keyboard and focus order, accessible names of controls, hover, pressed and disabled states |
+| 12 Keyboard, focus and input | `references/rules/12-keyboard-focus-input.md` | focus indicators and their size, drag alternatives, consistent help, time limits, autoplay, toasts, keyboard and focus order, focus in dialogs and menus, accessible names of controls, hover, pressed and disabled states |
 | 13 Platforms: phone, tablet, desktop and native | `references/rules/13-platforms.md` | orientation, gestures, pointer cancellation, device motion, autocomplete and keyboards, hover content, safe areas, system gestures, navigation by window size, sheets |
 | 14 Tables | `references/rules/14-tables.md` | table markup, captions, number alignment, sticky headers, sorting, filters, tables on small screens, row height |
 | 15 Navigation and search | `references/rules/15-navigation-search.md` | breadcrumbs, pagination, infinite scroll and Load more, search field, no-results pages |

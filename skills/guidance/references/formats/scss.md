@@ -279,7 +279,7 @@ $color-chart-5: var(--color-chart-5);
 }
 
 /* Colours: Material 3 colour roles, light and dark.
-   Every text pair reaches 4.5:1 and every boundary or chart colour 3:1 (checked by hand in setup; confirm close pairs with a contrast checker).
+   Every text pair reaches 4.5:1 and every boundary or chart colour 3:1 (checked in setup; confirm close pairs with a contrast checker).
    Dark follows the OS unless data-theme="light" or data-theme="dark" is set on <html>. */
 :root {
   color-scheme: light dark;

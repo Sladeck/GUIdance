@@ -5,7 +5,7 @@ description: Evidence-ranked UI design rules with sources (WCAG 2.2, Apple, Mate
 
 # GUIdance
 
-Design rules you can defend: each rule in `references/rules/` (indexed in `references/rules.md`) states a number or a behaviour, its sources with their weight, and when to break it. The skill is text only: no scripts, nothing generated. You do the work by reading and editing the project, and you always tell the user why: the rule, its source and tier. When the user wants something a rule advises against, say what the risk is and where that comes from, then let them decide. Read only what the current command needs.
+Design rules you can defend: each rule in `references/rules/` (indexed in `references/rules.md`) states a number or a behaviour, its sources with their weight, and when to break it. The skill is text only: no scripts, nothing generated. You do the work by reading and editing the project (and, for contrast ratios, a one-off command you write yourself, as `references/data/colour/contrast.md` says), and you always tell the user why: the rule, its source and tier. When the user wants something a rule advises against, say what the risk is and where that comes from, then let them decide. Read only what the current command needs.
 
 ## Commands
 
@@ -70,7 +70,7 @@ Every file the commands use, so you can open any of them directly. Read only wha
 - `references/data/scales/icons.md`: icon sizes, weight, grade
 - `references/data/scales/breakpoints.md`: window size classes, widths a review checks, navigation by window size
 - `references/data/colour/roles-tones.md`: Material colour roles, the tones table with luminance per role, success, warning and chart colours
-- `references/data/colour/contrast.md`: computing a contrast ratio by hand
+- `references/data/colour/contrast.md`: computing a contrast ratio, with a command when you can run one, by hand otherwise
 - `references/data/colour/building.md`: building a colour set from a brand colour and checking every pair; neutral surfaces; one accent or two
 - `references/data/accessibility.md`: WCAG and platform sizes
 - `references/data/wcag-criteria.md`: every WCAG 2.2 Level A and AA criterion, what it asks, what to look for in code, and the rule that covers it

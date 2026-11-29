@@ -1,6 +1,6 @@
 # `/guidance fix [which]`
 
-Fixes findings from the last `review` or `wcag` report in this conversation, then checks them again. Without a previous report, run `/guidance review` first (ask which page if it is unclear). Findings from a URL with no matching code in the working directory cannot be fixed here: say so and stop.
+Fixes findings from the last `review` or `wcag` report in this conversation, then checks them again. Without a previous report, run `/guidance review` first (ask which page if it is unclear). The same goes for a report you can no longer read in full, because the conversation was summarised or it was made in another session: do not fix from what you remember of it. Ask the user to paste it, or run the check again on the same target. Findings from a URL with no matching code in the working directory cannot be fixed here: say so and stop.
 
 `which` picks the findings: numbers (`1-5`, `2,7`), a severity (`hard`, `strong`), or nothing for all of them.
 

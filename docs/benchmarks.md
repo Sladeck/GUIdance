@@ -34,10 +34,16 @@ Each total adds up every test's lowest, then highest, score. Claude with GUIdanc
 
 ## Run the evals yourself
 
-`evals/` holds test cases for `claude plugin eval`: a review, a WCAG check, a question, a build and a request the skill should ignore. Run them from the repository root; the build case needs the Write tool:
+`evals/` holds test cases for `claude plugin eval`: a review, a WCAG check, a question, a build, a setup that must wait for the go-ahead, and two requests the skill should ignore (one unrelated, one a front-end bug that is not about design). Run them from the repository root; the build and setup cases need the Write and Edit tools:
 
 ```bash
-claude plugin eval . --allow-tools Write
+claude plugin eval . --allow-tools Write Edit
 ```
 
 Each case runs three times with the plugin and three times without it, and every run is a model call on your account. Results go to `evals/results/`, which is not committed.
+
+Added on 2026-11-29 and not run yet, so no score is published for them: the cases `setup-waits-for-apply` and `ignores-frontend-bug`, and the graders `dialog-semantics` (build) and `says-what-it-skips` (review).
+
+## Check the files
+
+`python3 tools/check.py` checks that the skill's files agree with each other: file paths, source keys, the rule index against the rule files, the 55 WCAG criteria and their Rule lines, the plugin commands and the eval cases. It needs Python 3 only, changes nothing, and runs on every push (`.github/workflows/check.yml`).

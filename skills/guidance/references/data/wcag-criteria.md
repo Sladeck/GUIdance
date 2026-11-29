@@ -224,6 +224,7 @@ Used by `/guidance wcag`. Read on 2026-11-19 from the WCAG 2.2 Recommendation of
 - Asks: where input is needed, labels or instructions are given.
 - Look for: fields with no visible label and no instructions; fields whose only label is a placeholder. The criterion's text does not mention placeholders, but W3C's Understanding page asks that labels stay available while people fill the field, and a placeholder disappears when they type: report it as Fails, and say in the finding that this reads 3.3.2 through that page (rule 7.2). W3C allows a clear icon in context (a send button beside a chat box) as the label. A visually hidden label or `aria-label` added to such a field does not settle 3.3.2 without that icon or a visible label. A placeholder usually still gives the field an accessible name, so do not also fail 4.1.2 for it.
 - From code: Yes.
+- Rule: 7.2 for labels, its first bullet (a placeholder as the only label).
 
 ### 3.3.3 Error suggestion (AA) · `error-suggestion`
 - Asks: when an input error is detected and a correction is known, it is suggested, unless that would undermine security or the purpose of the content.
@@ -247,6 +248,7 @@ Used by `/guidance wcag`. Read on 2026-11-19 from the WCAG 2.2 Recommendation of
 - Asks: every interface component has a name and role that assistive technology can read; states, properties and values people can set can be set by it too; changes are announced. Native HTML controls used as specified pass.
 - Look for: clickable `div`s and `span`s with no `role`, no `tabindex` and no key handling (also rule 12.5); custom checkboxes, switches, tabs, menus, accordions and comboboxes without their role and state (`aria-checked`, `aria-selected`, `aria-expanded`, `aria-controls`); `aria-hidden="true"` on something focusable or on a parent of one; buttons and fields with no accessible name (also rule 12.5); `role` values that contradict the element. Components from a maintained accessible library (Radix, React Aria, Headless UI, MUI) usually handle this; check only how the project uses them (judgment).
 - From code: Partly. A screen reader confirms what is announced.
+- Rule: 12.5, its bullet on the names of controls; 15.3 for the search field and its button. A placeholder as the only label is judged under 3.3.2, not here.
 
 ### 4.1.3 Status messages (AA) · `status-messages`
 - Asks: status messages that appear without taking focus (saved, added to cart, 12 results, upload progress, an error summary that does not get focus) are exposed through a role or property so assistive technology announces them.

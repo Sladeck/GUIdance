@@ -15,6 +15,10 @@ In a Claude Code session:
 
 Then run `/guidance:setup` in your project. Works in Claude Code, the Claude desktop app and, as an uploaded skill, the Claude web app. [Other ways to install](#installation).
 
+<img src="docs/before-after.png" alt="A phone booking page before and after one run of /guidance:fix. Before: cards run off the screen, grey text at 2.6:1, a terracotta Book button at 2.9:1 with no focus ring, a filter with no label, day filters unreachable by keyboard, and spots left shown by bar colour only. After: the same layout and brand with each of these fixed, every fix numbered with its rule and WCAG criterion." width="100%">
+
+One `/guidance:fix` run on a test page with known problems. Same layout and brand; each fix is numbered with its rule and WCAG source.
+
 | 12 tests, 332 points | Claude alone | Claude with GUIdance |
 | --- | --- | --- |
 | Lowest to highest of three runs | **229 - 289** (69% - 87%) | **321 - 332** (97% - 100%) |

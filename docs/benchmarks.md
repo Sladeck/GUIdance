@@ -2,6 +2,8 @@
 
 Each test gives Claude a small project with known problems planted in it and scores the answer against a fixed answer key. It runs with GUIdance and without it, on the same model, files and tools. Each test ran three times on each side; the columns show the lowest and the highest score.
 
+**What the score measures.** GUIdance's author wrote the tests, planted the problems and wrote the answer keys. Each score is a fixed checklist: a planted problem is found (at the right place, for the right reason) or it is not. It does not measure whether a page looks better, problems nobody planted, or code written by someone else. The planted problems are the kinds GUIdance's rules cover, so these tests show it doing what it was built for, not that it beats every other approach.
+
 ## Total score
 
 | | Claude alone | Claude with GUIdance |

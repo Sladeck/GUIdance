@@ -23,7 +23,7 @@ One `/guidance:fix` run on a test page with known problems. Same layout and bran
 | --- | --- | --- |
 | Lowest to highest of three runs | **229 - 289** (69% - 87%) | **321 - 332** (97% - 100%) |
 
-Same model (Claude Sonnet 5.5), same files, same tools. Each test is a small project with problems planted in it: reviews of plain HTML, Next.js and MUI, shadcn/ui, Vue and Expo pages, WCAG checks, a token setup, a build, a spacing request and design questions. Without GUIdance, the score mostly depends on which files Claude happens to open; GUIdance reads the theme and global CSS every time. [Every test and score](docs/benchmarks.md).
+Same model (Claude Sonnet 5.5), same files, same tools. Each test is a small project with problems planted in it: reviews of plain HTML, Next.js and MUI, shadcn/ui, Vue and Expo pages, WCAG checks, a token setup, a build, a spacing request and design questions. Without GUIdance, the score mostly depends on which files Claude happens to open; GUIdance reads the theme and global CSS every time. The score counts planted problems found or missed, from a fixed list I wrote; it does not rate how good a page looks. [Every test and score, and what they leave out](docs/benchmarks.md).
 
 ## Why
 
@@ -38,6 +38,14 @@ GUIdance is not a UI kit: no components, no templates, no scripts. Your componen
 ```
 /guidance:review /settings
 ```
+
+## Where GUIdance fits
+
+GUIdance works next to the tools below, not instead of them.
+
+- **axe and Lighthouse** run fixed automated checks on a rendered page. They are fast, give the same result every time, and belong in CI. Deque says [axe-core](https://github.com/dequelabs/axe-core) finds "on average 57% of WCAG issues automatically"; the rest need someone to judge them. GUIdance reads the code instead: `wcag` goes through all 55 A and AA criteria, including the ones that need judgment (is this label descriptive, does focus go where it should), and `fix` changes the cause (a token, the shared component) rather than the page where it shows. It is a model, so two runs can differ where a scanner would not. Use both.
+- **Impeccable** is a design skill for many coding agents. It steers the look (`bolder`, `quieter`, `colorize`), critiques and audits, and ships a CLI detector for the tells of AI-made interfaces. Its guidance is its author's design point of view. GUIdance aims at consistency and access rather than a look: each rule names its source (WCAG, Apple, Material, Baymard, GOV.UK, studies) or says it is `judgment`, and it works with your tokens and brand as they are. It is text only, for Claude: no CLI, no hooks, nothing that runs.
+- **Claude alone** gives a plausible answer that changes between runs and cites nothing. The [benchmarks](docs/benchmarks.md) show the difference on the same model.
 
 ## How it works
 
@@ -117,7 +125,7 @@ To update, open GUIdance in the plugin list and click Update. The app does not u
 A manual copy takes a space instead of the colon: `/guidance setup`, `/guidance review`.
 
 ```bash
-git clone https://github.com/Sladeck/GUIdance.git
+git clone --branch release https://github.com/Sladeck/GUIdance.git
 cp -r GUIdance/skills/guidance ~/.claude/skills/guidance     # all your projects
 # or: cp -r GUIdance/skills/guidance .claude/skills/guidance  (one project)
 ```

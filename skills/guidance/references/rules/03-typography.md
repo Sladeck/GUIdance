@@ -1,10 +1,11 @@
 # 3. Typography
 
-**3.1 Use the platform type scale** (Default) [APPLE-TYPE A, M3-TYPE A over NNG-HIER B, ANTD-FONT B]
+**3.1 One type scale** (Default) [APPLE-TYPE A, M3-TYPE A over NNG-HIER B, ANTD-FONT B]
 - Apple: 11 text styles (Large Title to Caption 2). Material 3: 15 baseline styles (Display Large to Label Small), Major Second ratio (1.125) anchored at 14.
 - Neither expects all of them in one product (Material's example keeps five): pick a subset and name it. Ant Design keeps a product to 3 to 5 sizes, display pages aside [ANTD-FONT B].
 - Per screen, about three sizes carry the hierarchy (header, subheader, body) and no more than two large elements compete [NNG-HIER B]; guidance for one view, not a cap on the scale.
 - Scale steps differ clearly; no near-identical steps [M3-TYPE A].
+- The project's named sizes (its tokens, or its library's, such as Ant Design's headings 38, 30, 24, 20 and 16) are its scale: judge them by the bullets above, not by Material's or Apple's numbers (judgment). Where the project names no sizes, start from the platform's scale.
 
 **3.2 Body size** (Default) [APPLE-A11Y A, APPLE-TYPE A, M3-TYPE A, NNG-HIER B, ANTD-FONT B]
 - iOS body 17pt (minimum 11pt). macOS body 13pt (minimum 10pt). Material base body 14 (scale anchor).

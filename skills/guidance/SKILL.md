@@ -62,8 +62,8 @@ Every file the commands use, so you can open any of them directly. Read only wha
 - `references/rules/01-contrast-colour.md`, `02-target-size.md`, `03-typography.md`, `04-spacing-grouping.md`, `05-shape-elevation-icons.md`, `06-hierarchy.md`, `07-forms.md`, `08-feedback-loading.md`, `09-errors.md`, `10-destructive-actions.md`, `11-motion.md`, `12-keyboard-focus-input.md`, `13-platforms.md`, `14-tables.md`, `15-navigation-search.md`, `16-writing.md` (all in `references/rules/`)
 
 **Values.** Every verified number, so you never search the web. Use them directly: Material 3 values verified 2026-11-02 to 2026-11-15, colour 2026-11-14 and 2026-11-15, GUIdance judgment marked as such. Keys match `references/sources.md`.
-- `references/data/scales/spacing-density.md`: the spacing scale; density presets with role values, tuning, touch floor, phone widths
-- `references/data/scales/shape.md`: the radius scale, nested corners; shape presets with role values and tuning
+- `references/data/scales/spacing-density.md`: the fallback spacing scale, for a project with none; density presets with role values, tuning, touch floor, phone widths
+- `references/data/scales/shape.md`: the fallback radius scale, for a project with none, nested corners; shape presets with role values and tuning
 - `references/data/scales/type.md`: the 15 Material type styles, line height by script, the 5-style subset
 - `references/data/scales/motion.md`: durations and easing
 - `references/data/scales/elevation.md`: the six shadow levels

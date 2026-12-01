@@ -1,8 +1,9 @@
 # 4. Spacing and grouping
 
 **4.1 One spacing scale** (Default) [M3-SPACING A, ANTD-LAYOUT B]
-- Material 3: 8dp base (space100 = 8dp). Tokens 0, 2, 4, 6, 8, 10, 12, 14, 16, 20, 24, 32, 36, 40, 48, 56, 64, 72dp; main units are multiples of 8, while 2, 4, 6 and 10 are for tight component internals.
-- Layout: 8, 16, 24, 32, 48, 64. Inside components: 4, 8, 12, 16. Ant Design uses the same 8px base unit [ANTD-LAYOUT B]. Density roles use the scale from 4 up without 6, 10, 14 and 36 (rule 4.7; judgment).
+- One set of spacing steps, defined in one place and used everywhere. The project's own steps are its scale: its tokens, or its library's (Tailwind's 4px `--spacing`, Ant Design's `sizeUnit`, Bootstrap's `$spacers`). One scale matters more than which one (judgment, as rule 5.3 says of elevation). A good scale has one base unit and few steps; how to judge it and its use: `commands/checklist.md`, How to check.
+- Where the project has no steps, GUIdance uses Material 3's. Material 3: 8dp base (space100 = 8dp). Tokens 0, 2, 4, 6, 8, 10, 12, 14, 16, 20, 24, 32, 36, 40, 48, 56, 64, 72dp; main units are multiples of 8, while 2, 4, 6 and 10 are for tight component internals.
+- Material's layout steps: 8, 16, 24, 32, 48, 64; inside components: 4, 8, 12, 16. Ant Design uses the same 8px base unit [ANTD-LAYOUT B]. Density roles use the scale from 4 up without 6, 10, 14 and 36 (rule 4.7; judgment).
 - Padding and gaps on the parent, not margins on children.
 - Desktop can be more generous than mobile; dense reads serious and focused, spacious reads calm.
 - Break: documented optical adjustments of 1 to 2px.

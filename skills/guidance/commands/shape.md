@@ -30,29 +30,30 @@ The user decides. Your job is to show the choices as a table, say what is risky 
 
 "Dropdowns" can mean the closed control or its open list: ask which. If the words fit two roles, or none ("the corners of the sidebar"), do not guess: name the candidates by what they are on the user's page and ask once. A part with no role (an avatar, a one-off hero) is not this command's job: say so, and that a single custom component can be shaped on its own (rule 5.5). In everything you show the user, describe a role by what it is ("corners of cards"), with the token name after it.
 
-**One step** is the next value of the radius scale: 0, 4, 8, 12, 16, 20, 28, 32, 48, then full. A step down from full is the largest scale step under half the component's height (16 for a 40px button): anything larger still draws as a pill. So when the current value is already half the component's height or more, "rounder" changes nothing on screen: say that plainly first, then offer full (the same look, written as a role) or stopping.
+**One step** is the next step of the project's own radius scale when it has one (`commands/checklist.md` How to check), then full; or else the next value of this scale: 0, 4, 8, 12, 16, 20, 28, 32, 48, then full. A step down from full is the largest scale step under half the component's height (16 for a 40px button): anything larger still draws as a pill. So when the current value is already half the component's height or more, "rounder" changes nothing on screen: say that plainly first, then offer full (the same look, written as a role) or stopping.
 
 ## Steps
 
 1. **Find the tokens.** Locate where styling lives and list the radius tokens, as in `commands/find-tokens.md`. Look for the role tokens (`radius-button`, `radius-field`, `radius-chip`, `radius-card`, `radius-overlay`, under the project's own naming) and for the Shape line of `design-decisions.md` (in older projects, a `shape:` comment in the token file).
-   - Role tokens exist: the current preset is the one named in `design-decisions.md` (or, in older projects, a token-file comment), or else the column most of them match. Roles that differ from it are tuned. Fewer than three matching any column: "custom".
+   - Role tokens exist: the current preset is the one named in `design-decisions.md` (or, in older projects, a token-file comment), or else the column most of them match. On a project with its own radius scale, compare with the columns mapped onto its steps (`references/data/scales/shape.md`). Roles that differ from it are tuned. Fewer than three matching any column: "custom".
    - Scale tokens only, or no tokens: there is no shape yet. Read what buttons, inputs, chips, cards and dialogs use today and name the closest preset. Step 4 adds the roles.
 2. **Show the choices** when the request did not settle them. One table, then wait for the answer:
 
    | What | Now | sharp | soft | round |
    | --- | --- | --- | --- | --- |
    | Corners of buttons (`radius-button`) | 8 | 4 | 8 | full |
-   | ... one row per role, values from the Shape presets table | | | | |
+   | ... one row per role, values from the Shape presets table, mapped onto the project's own steps when it has a radius scale (`references/data/scales/shape.md`) | | | | |
 
-   - Under it: the other values a role may take (0, 4, 8, 12, 16, 20, 28, 32, 48, full) and the preset you recommend in one line with the reason ("Use for" row of the Shape presets table). Before recommending, learn what the product is and who uses it from the README, PRODUCT.md or DESIGN.md, the package description, page titles and metadata, and name it in the reason. Say the recommendation is judgment.
-   - The user answers freely: a preset ("round"), single rows ("buttons full, cards 12"), or both ("soft, but pill buttons"). Take single rows as tunings on top of the preset.
+   - Under it: the other values a role may take (the project's steps and full, or 0, 4, 8, 12, 16, 20, 28, 32, 48 and full when it has no radius scale) and the preset you recommend in one line with the reason ("Use for" row of the Shape presets table). Before recommending, learn what the product is and who uses it from the README, PRODUCT.md or DESIGN.md, the package description, page titles and metadata, and name it in the reason. Say the recommendation is judgment.
+   - On a project with its own radius scale, also offer "keep as is": roles at the steps in use today, the Now column.
+   - The user answers freely: a preset ("round"), "keep as is", single rows ("buttons full, cards 12"), or both ("soft, but pill buttons"). Take single rows as tunings on top of the preset.
    - A request that was already clear (a preset, a resolved change) skips the table and goes to step 3.
 3. **Show the plan and its risks, then ask once.**
    - One table: what it is in plain words, role, value now, value after, where it is used (file, count of uses).
    - No role tokens yet (step 1): the plan adds all five radius roles, in the project's format, pointing at scale values, and the changed role is one of them. Adding them is part of this change, not a later option; only replacing raw uses with roles is a separate question (step 4). Never write a raw value where a role belongs.
    - Nested corners that will follow (step 4), each with its `file:line` and new value.
    - The record: the lines that change in `design-decisions.md`, and, when the file is missing, that it will be created, with any token-file `density:` or `shape:` comment moved into it (`references/formats/decisions.md`).
-   - **Risks.** Say what the pick is and why it is a risk (the rule and its source, in a sentence). The user may still choose it. Each has a safer value, shown beside the pick in the plan:
+   - **Risks.** Say what the pick is and why it is a risk (the rule and its source, in a sentence). The user may still choose it. Each has a safer value, shown beside the pick in the plan. On a project with its own radius scale, a number in the Safer value column means the project's step nearest to it:
 
      | Pick | Why it is a risk | Safer value |
      | --- | --- | --- |
@@ -61,7 +62,7 @@ The user decides. Your job is to show the choices as a table, say what is risky 
      | Dialogs and sheets less round than cards | The larger container reads as the rounder one (judgment) | The card value |
      | Fields at full when some are multi-line | A text box with full corners clips its text (judgment) | 12 |
      | More than four different values across the roles | Rule 5.1 asks for three or four steps for most of the product; count nested corners and the radii the project already uses | The last tuned role takes the nearest value already in use |
-     | A value outside the radius scale | Off the scale (rule 5.1); `/guidance review` will report it | The nearest step, the lower one on a tie |
+     | A value outside the radius scale (the project's own steps, or GUIdance's when it has none) | It adds a step: the scale grows past four or gets two steps too close to tell apart (rule 5.1) | The nearest step, the lower one on a tie |
 
      One risk concerns the whole request: **a shape for one page only**. The same component should look the same everywhere (rule 4.5), and Material asks for consistent shape [M3-SHAPE A]. Ask a direct yes or no before showing the plan; on no, offer the product-wide change or stop.
 

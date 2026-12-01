@@ -1,7 +1,8 @@
 # 5. Shape, elevation and icons
 
 **5.1 One radius scale** (Default) [M3-SHAPE A]
-- Material 3: 0, 4, 8, 12, 16, 20, 28, 32, 48dp, and full. Use three or four steps for most of the product.
+- Three or four radius steps for most of the product, defined in one place, each clearly rounder than the last. The project's own steps are its scale: its tokens, or its library's (Ant Design's `borderRadius` 6 with SM 4 and LG 8, Bootstrap's `$border-radius` 6px, shadcn's `--radius` and its derived steps). They are not judged against Material's numbers (judgment, as rule 5.3 says of elevation).
+- Where the project has no steps, GUIdance uses Material 3's: 0, 4, 8, 12, 16, 20, 28, 32, 48dp, and full.
 - Steps name roundness, not component size. Material maps buttons to full and cards to medium (12dp) by default; remapping a component is allowed.
 - No large or full corners on information-dense containers.
 
@@ -21,7 +22,8 @@
 **5.4 Icons: one set, one style, two sizes** (Default) [M3-ICONS A, APPLE-TYPE A, judgment]
 - One icon set. Outlined everywhere; filled only for a selected or active state.
 - Optical sizes: 20px inline and dense, 24px in buttons and navigation, 40 to 48 for display only. At most two sizes per screen (judgment).
-- Icon weight follows the adjacent text; icons centre on the text line.
+- Icon weight follows the adjacent text.
+- An icon or logo beside text (in a button, a menu item, a header with its nav links) shares the text's vertical centre (judgment: none of the sources read gives this as a rule). From code: an `<img>` or `<svg>` left inline inside a link, button or span sits on the text baseline with room for descenders below it, so its box is taller than the image and the image rides high. `display: block` on the image, or `display: flex; align-items: center` on its wrapper, fixes it. Check the row too: its container needs `align-items: center`. Report it as a Default finding; on the page, compare the vertical centres of the icon and the text.
 - A 20 to 24px glyph still has a 44 to 48px tap area on touch (rule 2.2) and at least 24px everywhere (rule 2.1).
 - Meaningful icons: 3:1 contrast (rule 1.2). An icon that stands alone as a control needs an accessible name: that is rule 12.5 (Hard), not this one.
 
@@ -31,4 +33,4 @@
 - Single roles may be tuned on top of the preset: pill buttons on a soft product, rounder cards (judgment). The user decides. A pick becomes a risk where it leaves the scale or passes four values in all (rule 5.1), or puts large or full corners on information-dense containers [M3-SHAPE A]: the command says why, and an accepted risk is recorded in `design-decisions.md`. Nested corners stay concentric either way (rule 5.2).
 - Also flagged as risks (judgment): dialogs and sheets at full or less round than cards; fields at full when some are multi-line. Menus, popovers and tooltips take the card value, since they are small or hold lists.
 - No source measures which shape performs or rates best; which preset fits which product is judgment.
-- Break: a brand with a defined corner style keeps it, mapped to the nearest scale steps.
+- Break: a brand with a defined corner style keeps its own steps (rule 5.1).

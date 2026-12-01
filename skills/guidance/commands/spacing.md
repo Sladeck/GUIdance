@@ -37,22 +37,23 @@ Write nothing before the user answers the apply question of step 3, given after 
 
 "The list" or "the rows" alone: look at the code. Items separated by a gap are `space-stack`; rows that touch are `row-height`. People call tables lists, so a table is "the list" too: with only one of them in scope, take it; with both, and a role for each (items with gaps beside a table), the words fit two roles. If the words fit two roles, or none, do not guess: name every candidate by what it is on the user's page ("the gap between the items in Activity, or the height of the rows in the Orders table?") and ask once. In everything you show the user, describe a role by what it is ("space inside cards"), with the token name after it.
 
-**One step** is the next value in this list: 4, 8, 12, 16, 20, 24, 32, 40, 48, 56, 64, 72 (the spacing scale from 4 up, without 6, 10, 14 and 36). The ends are limits. The two heights move by 4px (Material's density step) and need not be on the scale.
+**One step** is the next step of the project's own spacing scale when it has one (`commands/checklist.md` How to check), or else the next value in this list: 4, 8, 12, 16, 20, 24, 32, 40, 48, 56, 64, 72 (the spacing scale from 4 up, without 6, 10, 14 and 36). The ends are limits. The two heights move by 4px (Material's density step) and need not be on the scale.
 
 ## Steps
 
 1. **Find the tokens.** Locate where styling lives and list the spacing tokens, as in `commands/find-tokens.md`. Look for the role tokens (`space-stack`, `space-field`, `space-group`, `space-section` and the others in the Density table, under the project's own naming), for the Density line of `design-decisions.md` (in older projects, a `density:` comment in the token file), and for page overrides (a density attribute or class, a nested theme).
-   - Role tokens exist: the current preset is the one named in `design-decisions.md` (or, in older projects, a token-file comment), or else the column most of their desktop values match. Roles that differ from it are tuned. Fewer than half matching any column: "custom".
+   - Role tokens exist: the current preset is the one named in `design-decisions.md` (or, in older projects, a token-file comment), or else the column most of their desktop values match. On a project with its own spacing scale, compare with the columns mapped onto its steps (`references/data/scales/spacing-density.md`). Roles that differ from it are tuned. Fewer than half matching any column: "custom".
    - Scale tokens only, or no tokens: there is no density yet. Read what the components use today and name the closest preset. Step 4 adds the roles.
 2. **Show the choices** when the request did not settle them. One table, then wait for the answer:
 
    | What | Now | compact | default | comfortable |
    | --- | --- | --- | --- | --- |
    | Space between list items (`space-stack`) | 8 | 4 | 8 | 12 |
-   | ... one row per role, values from the Density table | | | | |
+   | ... one row per role, values from the Density table, mapped onto the project's own steps when it has a spacing scale (`references/data/scales/spacing-density.md`) | | | | |
 
-   - Under it: the other values a role may take (the step list; multiples of 4 for the heights), the scope it will apply to, and the preset you recommend in one line with the reason ("Use for" row of the Density table). Before recommending, learn what the product is and how it is used (touch or mouse) from the README, PRODUCT.md or DESIGN.md, the package description, page titles and metadata, and name it in the reason. Say the recommendation is judgment.
-   - The user answers freely: a preset ("compact"), single rows ("cards 20, sections 48"), or both ("default, but tighter lists"). Take single rows as tunings on top of the preset.
+   - Under it: the other values a role may take (the project's steps, or the step list when it has none; multiples of 4 for the heights), the scope it will apply to, and the preset you recommend in one line with the reason ("Use for" row of the Density table). Before recommending, learn what the product is and how it is used (touch or mouse) from the README, PRODUCT.md or DESIGN.md, the package description, page titles and metadata, and name it in the reason. Say the recommendation is judgment.
+   - On a project with its own spacing scale, also offer "keep as is": roles at the steps in use today, the Now column.
+   - The user answers freely: a preset ("compact"), "keep as is", single rows ("cards 20, sections 48"), or both ("default, but tighter lists"). Take single rows as tunings on top of the preset.
    - A request that was already clear (a preset, a resolved change) skips the table and goes to step 3.
 3. **Show the plan and its risks, then ask once.**
    - One table: what it is in plain words, role, value now, value after, where it is used (file, count of uses).
@@ -70,14 +71,14 @@ Write nothing before the user answers the apply question of step 3, given after 
 
      A request that names a page ("on the dashboard", a route) is page scope even when the project has no roles yet, and even when the value is used only on that page: ask the page yes or no before the plan. On yes, the roles added for the project take its current values and the page redefines only the changed role (step 4, Page); on no, the change is project-wide.
 
-     Risks of a single value: each has a safer value, shown beside the pick in the plan.
+     Risks of a single value: each has a safer value, shown beside the pick in the plan. On a project with its own spacing scale, "list value" means one of the project's steps, and a number in the Safer value column means the project's step nearest to it.
 
      | Pick | Why it is a risk | Safer value |
      | --- | --- | --- |
      | A role as large as or larger than the next in the order (stack, field, group, section; inline under field) | Space inside a group must be clearly smaller than between groups, or the grouping is lost (rule 4.2, Strong) | The largest list value under the next role |
      | Compact applied to dialogs, menus, popovers or snackbars | Material says not to densify focused tasks and alerts [M3-DENSITY A] | They keep the default column |
      | A control or row height under the touch size (44px) on touch layouts | Rule 2.2: targets are harder to hit | Heights rise to the touch size under 600px or on a coarse pointer |
-     | A spacing value outside the density step list | Either off the spacing scale (rule 4.1), which `/guidance review` will report, or one of its in-between steps (6, 10, 14, 36), which the density roles leave out | The nearest list value |
+     | A spacing value outside the steps (the project's own, or the density step list when it has none) | A new step the scale must take in (rule 4.1); on the density step list, also one of its in-between steps (6, 10, 14, 36), which the density roles leave out | The nearest step |
      | A height that is not a multiple of 4 | Off Material's 4dp density step [M3-DENSITY A] | The nearest multiple of 4 |
 
    - **Not available, whatever the answer**: a control or row height under 24 CSS px. Rule 2.1 is a WCAG requirement (Hard). Say so and offer 24.

@@ -18,8 +18,10 @@
 
 **4.4 Content fits at every width** (Hard) [WCAG-1.4.10 S]
 - At 320 CSS px wide (a 1280px screen at 400% zoom) the page scrolls one way only, losing no content or function. Check 320, 390 (phone), 768 (tablet) and desktop.
-- Nothing sticks out of its card, gets cut off by overflow: hidden, or pushes the page sideways. Flex and grid children need min-width: 0 to shrink; long words need overflow-wrap: anywhere.
+- Nothing sticks out of its card, gets cut off by overflow: hidden, or pushes the page sideways (for carousels, see the Carousels bullet below). Flex and grid children need min-width: 0 to shrink; long words need overflow-wrap: anywhere.
 - WCAG exceptions: content needing two-dimensional layout (maps, diagrams, video, games, presentations, data tables scrolling in their own container, toolbars that must stay visible).
+- Carousels: a row of panels that moves sideways inside its own container on a page that scrolls down passes when each panel fits within 320 CSS px, so each is read in one direction (W3C names this technique G225). This holds whether the row scrolls natively or is a clipped track (`overflow: hidden`) moved by swipe, buttons or transforms (judgment: W3C does not say how the row moves). The next panel showing part-way at the edge, and the clipping of the rest of the track, are not overflow or cut-off content: do not report them (judgment: W3C says nothing about peeking; each panel is still read in one direction). Judge each panel's width at a 320 px viewport, after media queries. It fails when a panel there is wider than the carousel's own width, so its content needs sideways scrolling (judgment: at 320 the carousel's width is the space a panel has).
+- Content moved or collapsed at narrow widths passes when it stays reachable: navigation behind a menu button, filters behind a Filters button, sections in an accordion. W3C: adjusting or relocating content is not a loss of information or functionality "so long as users are still able to access the content" [WCAG-1.4.10 S]. Do not report it. It fails when something is hidden at a width (`display: none` in a media query) with no other way to reach it.
 - Deliberate truncation is fine when visible (ellipsis) and the full text is reachable.
 
 **4.5 Same thing, same look** (Default) [M3-SPACING A, NNG-PROX B, judgment]

@@ -8,7 +8,7 @@ Verified values; use them directly, do not search the web. Re-verify only if a s
 | --- | --- |
 | Orientation (1.3.4, AA) | View and operation are not restricted to one orientation, unless that orientation is essential (bank check, piano app, projector slides) |
 | Identify input purpose (1.3.5, AA) | Fields collecting information about the user state their purpose in code (HTML `autocomplete`), where the technology supports it |
-| Use of colour (1.4.1, A) | Colour is never the only visual means of conveying information, indicating an action, prompting a response or distinguishing an element |
+| Use of colour (1.4.1, A) | Colour is never the only visual means of conveying information, indicating an action, prompting a response or distinguishing an element. A link in running text told apart only by colour passes when the link colour has 3:1 against the surrounding text, before hover or focus (G183, F73; rule 1.3) |
 | Audio control (1.4.2, A) | Audio playing automatically for more than 3 seconds can be paused or stopped, or has its own volume control |
 | Normal text contrast (1.4.3, AA) | 4.5:1 |
 | Large text contrast (1.4.3, AA) | 3:1. Large = 18pt regular (24px), or 14pt bold (18.66px; W3C says "approximately 18.5px", use 14pt) |
@@ -30,7 +30,7 @@ Verified values; use them directly, do not search the web. Re-verify only if a s
 | Focus not obscured (2.4.11, AA) | A focused component is never entirely hidden by author content (sticky header or footer, non-modal dialog); partly hidden passes AA. Fix: `scroll-padding` (technique C43); failure F110 |
 | Focus appearance (2.4.13, AAA) | A focus indicator the author defines covers at least the area of a 2 CSS px perimeter of the unfocused component, and those pixels change by 3:1 between states. A solid 2px outline on or outside the edge meets the area; one inset away from the edge needs 3px. Exempt: the browser's indicator unmodified, with its background unmodified |
 | Line length (1.4.8, AAA) | 80 characters max (40 for CJK) |
-| Reflow (1.4.10, AA) | No two-direction scrolling at 320 CSS px wide (= 1280px at 400% zoom), or 256 CSS px high for horizontal content. Exceptions: maps, diagrams, video, games, presentations, data tables, toolbars that must stay visible |
+| Reflow (1.4.10, AA) | No two-direction scrolling at 320 CSS px wide (= 1280px at 400% zoom), or 256 CSS px high for horizontal content. Exceptions: maps, diagrams, video, games, presentations, data tables, toolbars that must stay visible. A carousel moving sideways in its own container on a page that scrolls down passes when each panel fits within 320 CSS px; a next panel peeking at the edge is not a finding (judgment, rule 4.4) |
 | Reduced motion (2.3.3, AAA; technique C39) | Honour `prefers-reduced-motion` |
 | All criteria | Every Level A and AA criterion, with what to look for in code: `wcag-criteria.md` |
 | New in 2.2 (A/AA) | 2.4.11 focus not obscured, 2.5.7 dragging alternative, 2.5.8 target size, 3.2.6 consistent help, 3.3.7 redundant entry, 3.3.8 accessible authentication |

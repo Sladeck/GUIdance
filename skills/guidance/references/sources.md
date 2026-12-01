@@ -66,7 +66,11 @@ A source's weight comes from two things: how its guidance is produced (sample si
 | WCAG-2.2 | S | W3C, What's New in WCAG 2.2 | https://www.w3.org/WAI/standards-guidelines/wcag/new-in-22 |
 | WCAG-F46 | S | W3C Failure F46, th, caption or non-empty summary in layout tables (SC 1.3.1); says WCAG 2 does not prohibit layout tables | https://www.w3.org/WAI/WCAG22/Techniques/failures/F46 |
 | WCAG-F85 | S | W3C Failure F85, dialogs or menus not adjacent to their trigger control in the sequential navigation order (SC 2.4.3) | https://www.w3.org/WAI/WCAG22/Techniques/failures/F85 |
+| WCAG-G183 | S | W3C Technique G183, a contrast ratio of at least 3:1 between inline links and the surrounding text (SC 1.4.1; sufficient, not required) | https://www.w3.org/WAI/WCAG22/Techniques/general/G183 |
+| WCAG-F73 | S | W3C Failure F73, links not visually evident without colour vision (SC 1.4.1); a cue only on hover or focus still fails | https://www.w3.org/WAI/WCAG22/Techniques/failures/F73 |
 | WCAG-H102 | S | W3C Technique H102, creating modal dialogs with the HTML dialog element (SC 2.4.3; a sufficient technique, not required) | https://www.w3.org/WAI/WCAG22/Techniques/html/H102 |
+| WCAG-F83 | S | W3C Failure F83, background images without enough contrast with the text over them (SC 1.4.3); tests the lightest area for light text, the darkest for dark | https://www.w3.org/WAI/WCAG22/Techniques/failures/F83 |
+| WCAG-C45 | S | W3C Technique C45, CSS `:focus-visible` for keyboard focus indication (SC 2.4.7; sufficient, not required) | https://www.w3.org/WAI/WCAG22/Techniques/css/C45 |
 | WCAG-C39 | S (AAA) | W3C Technique C39, prefers-reduced-motion (SC 2.3.3) | https://www.w3.org/WAI/WCAG22/Techniques/css/C39.html |
 | APPLE-A11Y | A | Apple HIG, Accessibility (control sizes, spacing, contrast, reduce motion) | https://developer.apple.com/design/human-interface-guidelines/accessibility |
 | APPLE-TYPE | A | Apple HIG, Typography | https://developer.apple.com/design/human-interface-guidelines/typography |

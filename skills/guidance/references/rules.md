@@ -25,7 +25,7 @@ Format of each rule in the section files: rule (severity) [source key + tier, se
 
 ## Rules by section
 
-1. 1.1 Text contrast (Hard) · 1.2 Non-text contrast (Hard) · 1.3 Never colour alone (Hard, Level A) · 1.4 Palette by role (Default) · 1.5 Colour roles in light and dark (Strong) · 1.6 Charts in brand shades (Default) · 1.7 Status values as tinted chips (Default) · 1.8 Light by default for reading, dark as a choice (Default)
+1. 1.1 Text contrast (Hard) · 1.2 Non-text contrast (Hard) · 1.3 Never colour alone (Hard, Level A; Default: the underline advice for links that pass by contrast) · 1.4 Palette by role (Default) · 1.5 Colour roles in light and dark (Strong) · 1.6 Charts in brand shades (Default) · 1.7 Status values as tinted chips (Default) · 1.8 Light by default for reading, dark as a choice (Default)
 2. 2.1 Minimum (Hard) · 2.2 Platform sizes (Default, on that platform)
 3. 3.1 Use the platform type scale (Default) · 3.2 Body size (Default) · 3.3 Avoid light weights at small sizes (Default) · 3.4 Line length (Strong) · 3.5 Line height (Default) · 3.6 Respect user text size (Hard: the first bullet; Default: the rest) · 3.7 Letter and word spacing near default (Default)
 4. 4.1 One spacing scale (Default) · 4.2 Proximity decides grouping (Strong) · 4.3 Space before lines (Default) · 4.4 Content fits at every width (Hard) · 4.5 Same thing, same look (Default) · 4.6 Give each component room (Default) · 4.7 One density for the product, one per page (Default)

@@ -8,6 +8,8 @@ The formula:
 
 A translucent foreground (`opacity`, an alpha colour) is blended with its background first, channel by channel: front x alpha + back x (1 - alpha), rounded to a whole number. The background used is opaque: for a translucent layer, take the colour it ends up as.
 
+Ratios written in comments (in a token file, a theme or a design document) are claims, not checks: they go stale when a value changes. Recompute every pair you report on or rely on (by hand when no command can run), and say when a recomputed ratio differs from its comment.
+
 ## Computed, when you can run a command
 
 The power of 2.4 is where arithmetic by hand goes wrong, so compute whenever you can run a command. Write a one-off command yourself, in Python or Node, whichever the machine has, that applies the formula above to every pair in one run and prints each pair's ratio, cut to two decimals, its threshold and pass or fail. It reads no file and writes none. For example:

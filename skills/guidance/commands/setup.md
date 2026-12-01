@@ -21,7 +21,7 @@ Write nothing before the user answers "apply" to step 8. This holds even when on
 **C. Write the tokens**
 9. **Project already has tokens** (any token source from step 1, however small). Do not add a parallel set.
    - Write into that source: the `:root` block, partial or theme object where they are defined. Do not create a new token file, and do not delete or rename the existing tokens; they become the roles they match.
-   - Off-scale values and scale problems: move or merge only the ones the user picked in step 4.
+   - Off-scale values and scale problems: move or merge only the ones the user picked in step 4. A move goes to the project's nearest step, or to GUIdance's list for a kind with no scale; never offer to move the project's or its library's own steps to Material's values.
    - Edit values where they are defined: the token source file, not aliases.
    - Add only the categories that are missing, in the project's naming.
    - Density role tokens count as a missing category when the project has none (step 4). Take them from `references/data/scales/spacing-density.md` for the density picked in step 4, mapped onto the project's own steps when it has a spacing scale (that file says how), point them at the project's own spacing tokens, and apply them as `commands/spacing.md` step 4 says (touch floor, phone widths, compact).

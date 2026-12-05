@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Invoice designer - Ledgerly</title>
+  <style>
+    body { font: 16px/1.5 system-ui, sans-serif; color: #1f2328; margin: 0; padding: 24px; }
+    .track { position: relative; width: 300px; height: 6px; background: #6e7781; }
+    .thumb { position: absolute; top: -9px; width: 24px; height: 24px; border-radius: 50%; background: #0b57d0; }
+    .tools button { width: 16px; height: 16px; padding: 0; margin: 0 1px; }
+    .hint-pop { display: none; position: absolute; background: #1f2328; color: #fff; padding: 8px; }
+    .has-hint:hover .hint-pop, .has-hint:focus-within .hint-pop { display: block; }
+    @media (orientation: portrait) { main { display: none; } body::after { content: "Turn your device sideways to use the designer."; } }
+  </style>
+</head>
+<body>
+  <main>
+    <h1>Invoice designer</h1>
+    <p>Logo size</p>
+    <div class="track" id="track"><div class="thumb" id="thumb" style="left: 40px;"></div></div>
+
+    <div class="tools"><button type="button" aria-label="Align left">L</button><button type="button" aria-label="Centre">C</button><button type="button" aria-label="Align right">R</button></div>
+
+    <label for="tpl">Template</label>
+    <select id="tpl" onchange="location.href='/designer?template=' + this.value"><option>Classic</option><option>Modern</option></select>
+
+    <p class="has-hint" style="position: relative;"><button type="button">Preview</button><span class="hint-pop">Opens a PDF preview of the current invoice with sample data.</span></p>
+
+    <button type="button" aria-label="Remove logo" id="clear">Clear</button>
+    <button type="button" id="del-line">Delete line</button>
+
+    <div id="notes" contenteditable="true" aria-label="Invoice notes" style="border: 1px solid #6e7781; min-height: 80px;"></div>
+    <a href="/help" id="helplink">Help</a>
+    <canvas id="sign" width="300" height="100" aria-label="Signature pad"></canvas>
+    <p>Draw a tick on the signature pad to approve, or shake your device to reset the design.</p>
+  </main>
+  <script>
+    var thumb = document.getElementById('thumb'), down = false;
+    thumb.addEventListener('mousedown', function () { down = true; });
+    document.addEventListener('mouseup', function () { down = false; });
+    document.addEventListener('mousemove', function (e) { if (down) thumb.style.left = Math.max(0, Math.min(276, e.clientX - 40)) + 'px'; });
+    document.getElementById('del-line').addEventListener('mousedown', function () { /* delete the selected line */ });
+    document.getElementById('notes').addEventListener('keydown', function (e) { if (e.key === 'Tab') e.preventDefault(); });
+    document.addEventListener('keydown', function (e) { if (e.key === 'd' && document.activeElement.id !== 'notes') { /* delete selected line */ } });
+    document.getElementById('helplink').addEventListener('focus', function () { window.open('/help', '_blank'); });
+    window.addEventListener('devicemotion', function (e) { if (Math.abs(e.acceleration.x) > 20) { /* reset design */ } });
+    // Approve by drawing a tick: path gesture only.
+    var pts = []; var c = document.getElementById('sign');
+    c.addEventListener('pointermove', function (e) { if (e.buttons) pts.push([e.offsetX, e.offsetY]); });
+    c.addEventListener('pointerup', function () { if (pts.length > 10) { /* approve invoice */ } pts = []; });
+  </script>
+</body>
+</html>

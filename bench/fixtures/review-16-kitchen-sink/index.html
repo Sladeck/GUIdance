@@ -1,0 +1,49 @@
+<!doctype html>
+<html>
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1">
+  <title>Home</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="nav">
+    <img src="logo.png">
+    <div class="nav-links"><a href="/features">Features</a><a href="/pricing">Pricing</a><a href="/blog">Blog</a><a href="/login">Log in</a></div>
+  </div>
+  <div class="hero">
+    <h1>Budgeting that finally sticks</h1>
+    <p>Brightside connects to your bank, sorts every purchase into a category and tells you each morning how much you can spend today without missing a bill.</p>
+    <a class="cta" href="#signup">Start free trial</a>
+    <div class="cta-alt" onclick="location.href='/demo'">Watch demo</div>
+    <a class="cta" href="/pricing">See pricing</a>
+  </div>
+  <div class="features">
+    <div class="feature"><img src="f1.png"><h3>Daily allowance</h3><p>One number each morning: what you can spend today.</p></div>
+    <div class="feature"><img src="f2.png"><h3>Bill radar</h3><p>We spot bills before they leave your account.</p></div>
+    <div class="feature"><img src="f3.png"><h3>Goals</h3><p>Save for a holiday, a car or a rainy day.</p></div>
+  </div>
+  <div class="testimonials"><div class="track"><p>"I finally know where my money goes." Priya</p><p>"Saved 400 pounds in a month." Tom</p></div></div>
+  <div class="signup" id="signup">
+    <h2>Create your account</h2>
+    <form onsubmit="return check()">
+      <div class="grid">
+        <input id="su-name" placeholder="Name">
+        <input id="su-email" placeholder="Email">
+        <input id="su-pass" type="password" placeholder="Password" onpaste="return false">
+      </div>
+      <p class="err" id="err"></p>
+      <div class="cta-alt" onclick="check()">Sign up</div>
+    </form>
+  </div>
+  <div class="social"><a href="https://x.com/brightside"><img src="x.svg"></a><a href="https://instagram.com/brightside"><img src="ig.svg"></a><a href="https://facebook.com/brightside"><img src="fb.svg"></a></div>
+  <div class="footer">2026 Brightside Ltd. <a href="/privacy">Privacy</a></div>
+  <script>
+    function check() {
+      var e = document.getElementById('su-email');
+      if (!e.value.includes('@')) { e.style.borderColor = 'red'; document.getElementById('err').textContent = 'Error'; return false; }
+      return true;
+    }
+  </script>
+</body>
+</html>

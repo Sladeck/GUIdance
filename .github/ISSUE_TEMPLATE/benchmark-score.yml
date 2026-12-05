@@ -1,0 +1,78 @@
+name: Benchmark score
+description: Report scores from running the bench/ tests on your agent, with and without GUIdance.
+title: "[Score] <agent> + <model>"
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Thanks for running the tests. The steps and scoring rules are in [bench/README.md](https://github.com/Sladeck/GUIdance/blob/main/bench/README.md). One test run once each way is a useful report.
+  - type: input
+    id: agent
+    attributes:
+      label: Agent and version
+      placeholder: "the agent's name and the version it reports"
+    validations:
+      required: true
+  - type: input
+    id: model
+    attributes:
+      label: Model and reasoning setting
+      description: The same on both sides.
+      placeholder: "the model's name, and its reasoning or effort setting if it has one"
+    validations:
+      required: true
+  - type: input
+    id: guidance
+    attributes:
+      label: GUIdance version and how you installed it
+      description: "`version` in the `plugin.json` of the copy you installed, or of your clone if you copied the skill folder."
+      placeholder: "1.17.0, Agent Skills folder in ~/.agents/skills"
+    validations:
+      required: true
+  - type: input
+    id: date
+    attributes:
+      label: Date of the runs
+      placeholder: "2026-12-06"
+  - type: textarea
+    id: scores
+    attributes:
+      label: Scores
+      description: "Fill the rows you ran; delete or leave the others. Missed: the ids of items missed or half found (D3, D7 half), and any decoy reported (X1). With several runs per side, give the lowest and highest score (19 - 25)."
+      value: |
+        | Test | Without | With | Max | Missed without | Missed with |
+        | --- | --- | --- | --- | --- | --- |
+        | review-16-kitchen-sink | | | 55 | | |
+        | review-17-next-mui | | | 35 | | |
+        | review-18-vite-shadcn | | | 33 | | |
+        | review-19-vue | | | 36 | | |
+        | review-20-expo | | | 31 | | |
+        | wcag-09-next-mui | | | 40 | | |
+        | wcag-04-input-pointer | | | 39 | | |
+        | wcag-08-swiftui | | | 22 | | |
+        | setup-05-next-mui | | | 17 | | |
+        | build-04-next-mui | | | 10 | | |
+        | spacing-05-mui-sx | | | 6 | | |
+        | ask-01-questions | | | 8 | | |
+    validations:
+      required: true
+  - type: input
+    id: runs
+    attributes:
+      label: Runs per side
+      placeholder: "1"
+  - type: textarea
+    id: setup
+    attributes:
+      label: How the runs went
+      description: "Did the agent use GUIdance on the plain-words tests (spacing, questions)? Which commands did you allow or decline? Did a review or WCAG check edit files? Other skills or instruction files (AGENTS.md) present on both sides?"
+  - type: textarea
+    id: unclear
+    attributes:
+      label: What was unclear
+      description: Steps in bench/README.md that did not work for your agent, and key items you were unsure how to score, with the score you gave and why.
+  - type: textarea
+    id: transcripts
+    attributes:
+      label: Transcripts (optional)
+      description: Links to the saved conversations, a gist for example. Read them first; they can hold your folder paths, user name or other private details.

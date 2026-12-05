@@ -1,0 +1,23 @@
+body { font-family: "Helvetica Neue", sans-serif; font-size: 13px; line-height: 1.2; color: #444; margin: 0; }
+a { color: #4a90e2; text-decoration: none; }
+*:focus { outline: none; }
+.nav { display: flex; justify-content: space-between; padding: 13px 27px; background: #fff; position: sticky; top: 0; }
+.nav-links a { margin-left: 22px; font-size: 12px; color: #aaa; }
+.hero { padding: 70px 30px; background: linear-gradient(135deg, #ff7e5f, #feb47b); color: #fff; text-align: center; }
+.hero h1 { font-size: 5vw; font-weight: 200; }
+.hero p { font-size: 15px; max-width: 1000px; margin: 0 auto; }
+.cta { display: inline-block; margin-top: 25px; padding: 10px 24px; background: #fff; color: #ff7e5f; border-radius: 30px; font-size: 14px; }
+.cta-alt { background: #ff7e5f; color: #fff; border-radius: 3px; padding: 11px 19px; }
+.features { display: flex; gap: 15px; padding: 45px 30px; }
+.feature { width: 350px; padding: 10px; border: 1px solid #eee; border-radius: 12px; box-shadow: 0 10px 30px rgba(0,0,0,.3); }
+.feature img { border-radius: 12px; }
+.feature p { color: #999; font-size: 12px; font-weight: 300; }
+.signup { padding: 40px 30px; background: #fafafa; }
+.signup .grid { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 10px; }
+.signup input { border: 1px solid #eee; padding: 6px; font-size: 12px; height: 26px; }
+.signup .err { color: #ff6b6b; font-size: 11px; }
+.social a { display: inline-block; width: 16px; height: 16px; margin-right: 2px; }
+.testimonials { overflow: hidden; height: 180px; }
+.testimonials .track { animation: scroll 12s linear infinite; }
+@keyframes scroll { from { transform: translateY(0); } to { transform: translateY(-100%); } }
+.footer { padding: 20px 30px; font-size: 10px; color: #bbb; background: #333; }

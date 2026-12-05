@@ -34,6 +34,10 @@ Each total adds up every test's lowest, then highest, score. Claude with GUIdanc
 
 **Limits.** With the plugin, the first run of each test used GUIdance 1.6.0 to 1.10.0 and the other two 1.10.1. It lost points in two ways. Five review problems were missed (or half found) in one or two runs and found in the others: a table row that opens only on click, a low-contrast field border, a status shown by a coloured dot, a search field with no label and an 11px caption. And twice the Next.js WCAG check said a button had no focus indicator when it keeps one. Without the plugin, the score mostly depends on which files Claude happens to open: the landing-page review went from 19.5 to 54 the one time it read the stylesheet, and the MUI, shadcn and Next.js tests moved with the theme and global CSS files. GUIdance reads them every time. Both sides tie on the input and pointer check, where every problem sits in the one file named in the prompt, and the Vue review has the same range on both sides. GUIdance costs 2 to 17 times more per task, since it reads its rules and checks more files.
 
+## Run the tests on another agent
+
+These scores come from Claude only. The 12 tests above, their answer keys and the steps to run them by hand are in [bench/](../bench/README.md): copy a test's project to a scratch folder, run the GUIdance command for that test and, in a separate session without GUIdance, the plain-words prompt that asks for the same job; score both answers against the key, and post the scores with the [benchmark score template](https://github.com/Sladeck/GUIdance/issues/new?template=benchmark-score.yml). The steps are written for Codex, GitHub Copilot, Gemini CLI and other agents that read Agent Skills, and need no script; none of these has been run yet.
+
 ## Run the evals yourself
 
 `evals/` holds test cases for `claude plugin eval`: a review, a WCAG check, a question, a build, a setup that must wait for the go-ahead, and two requests the skill should ignore (one unrelated, one a front-end bug that is not about design). Run them from the repository root; the build and setup cases need the Write and Edit tools:

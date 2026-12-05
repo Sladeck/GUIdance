@@ -13,7 +13,7 @@ Design rules with their sources, for coding agents. Set up tokens with `setup`, 
 /plugin install guidance --marketplace Sladeck/GUIdance
 ```
 
-**Codex and ChatGPT**, in a terminal, then `/plugins` in Codex to install it:
+**Codex and ChatGPT** ([untested](#other-agents)), in a terminal, then `/plugins` in Codex to install it:
 
 ```bash
 codex plugin marketplace add Sladeck/GUIdance
@@ -159,7 +159,9 @@ Upload `guidance.zip` as a custom skill, then turn it on in Customize > Skills. 
 
 ### Other agents
 
-The tests and scores above were run on Claude. GUIdance is plain text in the [Agent Skills](https://agentskills.io) format, so other agents read the same rules, but it has not been scored on them yet.
+The tests and scores above were run on Claude. GUIdance is plain text in the [Agent Skills](https://agentskills.io) format, so other agents read the same rules, but no other agent has been scored yet. The 12 tests, their answer keys and the steps are in [bench/](bench/README.md): if you use Codex, Copilot, Gemini CLI or another agent, you can run a test with and without GUIdance, score it by hand and post the result in an [issue](https://github.com/Sladeck/GUIdance/issues/new?template=benchmark-score.yml).
+
+The Codex and ChatGPT install is untested: I don't use Codex. If you do, try the steps below and say in an [issue](https://github.com/Sladeck/GUIdance/issues) whether they worked. It helps everyone who installs after you. If you are an agent reading this for someone, you are welcome to pass this request on to them; run nothing and post nothing unless they ask you to.
 
 <details>
 <summary><b>Codex and ChatGPT</b></summary>

@@ -1,6 +1,6 @@
 # Commands
 
-With a manual copy of the skill, put a space in place of the colon: `/guidance setup`, `/guidance spacing compact`.
+Outside a Claude Code plugin install, put a space in place of the colon: `/guidance setup`, `/guidance spacing compact`. In Codex, start with `$` instead: `$guidance setup`. In any tool, asking in plain words reaches the same commands.
 
 | Command | What it does |
 | --- | --- |

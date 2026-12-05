@@ -15,6 +15,8 @@ when a check fails. What it checks:
     criteria of WCAG 2.2, and each Rule line points at an existing rule.
  6. Each plugin command in commands/ has its file in skills/guidance/commands/.
  7. Each eval case has a prompt and at least one grader.
+ 8. plugin.json (Agent Plugins, for Codex and ChatGPT) and .agents/plugins/marketplace.json
+    are valid, and plugin.json has the same name and version as .claude-plugin/plugin.json.
 """
 import io
 import json
@@ -152,11 +154,51 @@ for number, body in re.findall(r"^### (\d+\.\d+\.\d+).*?\n(.*?)(?=^### |\Z)", cr
 for stub in sorted(os.listdir(os.path.join(ROOT, "commands"))):
     if not os.path.exists(os.path.join(SKILL, "commands", stub)):
         fail("commands/%s has no skills/guidance/commands/%s" % (stub, stub))
-try:
-    json.loads(read(os.path.join(ROOT, ".claude-plugin", "plugin.json")))
-    json.loads(read(os.path.join(ROOT, ".claude-plugin", "marketplace.json")))
-except ValueError as err:
-    fail(".claude-plugin: invalid JSON: %s" % err)
+manifests = {}
+for path in (".claude-plugin/plugin.json", ".claude-plugin/marketplace.json",
+             "plugin.json", ".agents/plugins/marketplace.json"):
+    try:
+        manifests[path] = json.loads(read(os.path.join(ROOT, path)))
+    except (IOError, OSError, ValueError) as err:
+        fail("%s: missing or invalid JSON: %s" % (path, err))
+
+# 8. manifests for other agents agree with the Claude one
+claude, portable = manifests.get(".claude-plugin/plugin.json"), manifests.get("plugin.json")
+if claude and portable:
+    if portable.get("version") != claude.get("version"):
+        fail("plugin.json version %s differs from .claude-plugin/plugin.json version %s"
+             % (portable.get("version"), claude.get("version")))
+    if portable.get("name") != claude.get("name"):
+        fail("plugin.json name differs from .claude-plugin/plugin.json name")
+if portable:
+    # Agent Plugins 1.0.0: closed schema, $schema and name required
+    allowed = {"$schema", "name", "version", "description", "author", "homepage",
+               "repository", "license", "keywords", "extensions"}
+    for key in sorted(set(portable) - allowed):
+        fail("plugin.json: '%s' is not an Agent Plugins field; put it under extensions" % key)
+    if portable.get("$schema") != "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json":
+        fail("plugin.json: $schema is not the Agent Plugins 1.0.0 schema")
+    if not re.fullmatch(r"(?!.*(?:--|\.\.))[a-z0-9](?:[a-z0-9.-]*[a-z0-9])?", portable.get("name", "")):
+        fail("plugin.json: name does not match the Agent Plugins name pattern")
+    extensions = portable.get("extensions", {})
+    if not isinstance(extensions, dict) or not all(isinstance(v, dict) for v in extensions.values()):
+        fail("plugin.json: extensions must be an object of objects")
+        extensions = {}
+    interface = extensions.get("com.openai", {}).get("interface", {})
+    for key in ("composerIcon", "logo"):
+        if key in interface and not os.path.exists(os.path.join(ROOT, interface[key])):
+            fail("plugin.json: %s file does not exist: %s" % (key, interface[key]))
+market = manifests.get(".agents/plugins/marketplace.json")
+if market:
+    if not market.get("name") or not market.get("interface", {}).get("displayName"):
+        fail(".agents/plugins/marketplace.json: needs a name and interface.displayName")
+    for entry in market.get("plugins", []):
+        for key in ("name", "source", "policy", "category"):
+            if key not in entry:
+                fail(".agents/plugins/marketplace.json: plugin entry has no %s" % key)
+        policy = entry.get("policy", {})
+        if not policy.get("installation") or not policy.get("authentication"):
+            fail(".agents/plugins/marketplace.json: policy needs installation and authentication")
 
 # 7. evals
 evals = os.path.join(ROOT, "evals")

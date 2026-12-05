@@ -5,7 +5,7 @@
   </picture>
 </h1>
 
-Design rules with their sources, for Claude. Set up tokens with `setup`, tune them with `spacing` and `shape`, check your UI with `review` and `wcag`, and clean it up with `fix`. Every rule says where it comes from and when it is fine to break it.
+Design rules with their sources, for coding agents. Set up tokens with `setup`, tune them with `spacing` and `shape`, check your UI with `review` and `wcag`, and clean it up with `fix`. Every rule says where it comes from and when it is fine to break it.
 
 In a Claude Code session:
 
@@ -13,7 +13,7 @@ In a Claude Code session:
 /plugin install guidance --marketplace Sladeck/GUIdance
 ```
 
-Then run `/guidance:setup` in your project. Works in Claude Code, the Claude desktop app and, as an uploaded skill, the Claude web app. [Other ways to install](#installation).
+Then run `/guidance:setup` in your project. Works in Claude Code and the Claude apps, and in Codex, ChatGPT, GitHub Copilot, Gemini CLI and other tools that read [Agent Skills](https://agentskills.io). [Install in another tool](#installation).
 
 <img src="docs/before-after.png" alt="A phone booking page before and after one run of /guidance:fix. Before: cards run off the screen, grey text at 2.6:1, a terracotta Book button at 2.9:1 with no focus ring, a filter with no label, day filters unreachable by keyboard, and spots left shown by bar colour only. After: the same layout and brand with each of these fixed, every fix numbered with its rule and WCAG criterion." width="100%">
 
@@ -27,7 +27,7 @@ Same model (Claude Sonnet 5.5), same files, same tools. Each test is a small pro
 
 ## Why
 
-How much space between sections? Which corner radius? Is 14px fine for body text? Does this grey pass contrast on that blue? I kept searching for the same answers on every project. They exist, spread across Apple's guidelines, Material Design, the W3C and years of usability research, but ask an agent and you get a plausible number, a different one next time, and no source. So I gathered them in one place, ranked by evidence, settled the cases where sources disagree, and wrote them for Claude.
+How much space between sections? Which corner radius? Is 14px fine for body text? Does this grey pass contrast on that blue? I kept searching for the same answers on every project. They exist, spread across Apple's guidelines, Material Design, the W3C and years of usability research, but ask an agent and you get a plausible number, a different one next time, and no source. So I gathered them in one place, ranked by evidence, settled the cases where sources disagree, and wrote them for coding agents.
 
 - **Rules with their sources.** Spacing, corners, type, colour, contrast, target sizes, forms, errors, empty states, tables, navigation and search, interface writing, motion, layout, keyboard and focus. Each one names its source, and the reviewer cites it, so you can always ask why.
 - **Tokens in your stack.** Plain CSS, Tailwind, MUI, Ant Design, shadcn/ui, Bootstrap, Sass, SwiftUI or Jetpack Compose. Colours are built from your brand colour, in light and dark, and every text pair's contrast is shown before anything is written.
@@ -44,7 +44,7 @@ GUIdance is not a UI kit: no components, no templates, no scripts. Your componen
 GUIdance works next to the tools below, not instead of them.
 
 - **axe and Lighthouse** run fixed automated checks on a rendered page. They are fast, give the same result every time, and belong in CI. Deque says [axe-core](https://github.com/dequelabs/axe-core) finds "on average 57% of WCAG issues automatically"; the rest need someone to judge them. GUIdance reads the code instead: `wcag` goes through all 55 A and AA criteria, including the ones that need judgment (is this label descriptive, does focus go where it should), and `fix` changes the cause (a token, the shared component) rather than the page where it shows. It is a model, so two runs can differ where a scanner would not. Use both.
-- **Impeccable** is a design skill for many coding agents. It steers the look (`bolder`, `quieter`, `colorize`), critiques and audits, and ships a CLI detector for the tells of AI-made interfaces. Its guidance is its author's design point of view. GUIdance aims at consistency and access rather than a look: each rule names its source (WCAG, Apple, Material, Baymard, GOV.UK, studies) or says it is `judgment`, and it works with your tokens and brand as they are. It is text only, for Claude: no CLI, no hooks, nothing that runs.
+- **Impeccable** is a design skill for many coding agents. It steers the look (`bolder`, `quieter`, `colorize`), critiques and audits, and ships a CLI detector for the tells of AI-made interfaces. Its guidance is its author's design point of view. GUIdance aims at consistency and access rather than a look: each rule names its source (WCAG, Apple, Material, Baymard, GOV.UK, studies) or says it is `judgment`, and it works with your tokens and brand as they are. It is text only, for any agent that reads skills: no CLI, no hooks, nothing that runs.
 - **Claude alone** gives a plausible answer that changes between runs and cites nothing. The [benchmarks](docs/benchmarks.md) show the difference on the same model.
 
 ## How it works
@@ -79,7 +79,7 @@ Or just ask: "make it denser", "is this contrast enough?", "why is 16px the body
 | **Check** | `wcag` | Checks the same targets, or a live page by URL, against every WCAG 2.2 A and AA criterion. Changes nothing |
 | **Fix** | `fix` | Fixes the last review's or WCAG check's findings at the source (a token, the shared component, the parent's spacing): all, by number or by severity, then checks again |
 
-With a manual copy, use a space instead of the colon: `/guidance review`. Every option and example: [docs/commands.md](docs/commands.md).
+Outside a Claude Code plugin install, use a space instead of the colon: `/guidance review`, or `$guidance review` in Codex. Every option and example: [docs/commands.md](docs/commands.md).
 
 ## Installation
 
@@ -142,6 +142,43 @@ cd GUIdance/skills && zip -r guidance.zip guidance
 ```
 
 Upload `guidance.zip` as a custom skill, then turn it on in Customize > Skills. Custom skills need code execution turned on in Claude's settings.
+
+</details>
+
+### Other agents
+
+The tests and scores above were run on Claude. GUIdance is plain text in the [Agent Skills](https://agentskills.io) format, so other agents read the same rules, but it has not been scored on them yet.
+
+<details>
+<summary><b>Codex and ChatGPT</b></summary>
+
+In a terminal:
+
+```bash
+codex plugin marketplace add Sladeck/GUIdance
+```
+
+Then type `/plugins` in Codex, install GUIdance and start a new session. Start a job by typing `$` and picking GUIdance, then the job (`setup`), or ask in plain words. To update, run `codex plugin marketplace upgrade guidance`.
+
+In a ChatGPT Business or Enterprise workspace, an admin can add it for everyone: Admin console, Plugins, Add, Import marketplace, with `https://github.com/Sladeck/GUIdance` as the source.
+
+</details>
+
+<details>
+<summary><b>GitHub Copilot, Gemini CLI and other Agent Skills tools</b></summary>
+
+Codex, GitHub Copilot and Gemini CLI all read skills from `.agents/skills`:
+
+```bash
+git clone --branch release https://github.com/Sladeck/GUIdance.git
+mkdir -p ~/.agents/skills
+cp -r GUIdance/skills/guidance ~/.agents/skills/guidance     # all your projects
+# or: mkdir -p .agents/skills && cp -r GUIdance/skills/guidance .agents/skills/guidance  (one project)
+```
+
+For any other tool that reads Agent Skills, copy the same folder where it looks for skills. Start a job with `$guidance setup` in Codex or `/guidance setup` in Copilot; in Gemini CLI and other tools, ask in plain words ("set up design tokens with GUIdance").
+
+To update, run `git -C GUIdance pull`, delete the copied `guidance` folder, and copy it again.
 
 </details>
 

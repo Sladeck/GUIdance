@@ -1,0 +1,35 @@
+{
+  "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
+  "name": "guidance",
+  "version": "1.17.0",
+  "description": "Evidence-ranked UI design rules for coding agents: sets up design tokens, spacing density and corner shape in any stack, then builds, reviews and fixes interfaces against WCAG 2.2, Material 3, Apple, Baymard, GOV.UK and NN/g, and checks code or a live page against every WCAG 2.2 A and AA criterion. Not a UI kit.",
+  "author": {
+    "name": "Sladeck",
+    "url": "https://github.com/Sladeck"
+  },
+  "homepage": "https://github.com/Sladeck/GUIdance",
+  "repository": "https://github.com/Sladeck/GUIdance",
+  "license": "MIT",
+  "keywords": [
+    "design",
+    "ui",
+    "design-tokens",
+    "accessibility",
+    "wcag",
+    "material-3",
+    "ant-design"
+  ],
+  "extensions": {
+    "com.openai": {
+      "interface": {
+        "displayName": "GUIdance",
+        "shortDescription": "UI design rules with their sources: tokens, build, review, fix and WCAG checks",
+        "developerName": "Sladeck",
+        "category": "Developer Tools",
+        "websiteURL": "https://github.com/Sladeck/GUIdance",
+        "composerIcon": "./assets/icon-512.png",
+        "logo": "./assets/icon-512.png"
+      }
+    }
+  }
+}

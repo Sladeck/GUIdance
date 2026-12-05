@@ -9,10 +9,10 @@ Design rules you can defend: each rule in `references/rules/` (indexed in `refer
 
 ## Commands
 
-A command is a short instruction the user types, starting with a slash, that tells you which job to do. The user can start a job in three ways, and all three lead to the same job:
+A command is a short instruction the user types that tells you which job to do. The user can start a job in three ways, and all three lead to the same job:
 
-- **Typing it with a space**, when the skill was copied in by hand: `/guidance setup`, `/guidance review`. The word after `/guidance` names the job.
-- **Typing it with a colon**, when the skill was installed as a plugin: `/guidance:setup`, `/guidance:review`. Each job then has its own entry in the slash menu.
+- **Naming the skill, then the job**, the way their tool mentions a skill: `/guidance setup` in Claude Code or GitHub Copilot, `$guidance setup` in Codex. The word after the skill's name names the job.
+- **Typing it with a colon**, when the skill was installed as a Claude Code plugin: `/guidance:setup`, `/guidance:review`. Each job then has its own entry in the slash menu.
 - **Asking in plain words**, with no slash at all. Match the request to a job:
 
 | The user says something like | Job |
@@ -25,7 +25,7 @@ A command is a short instruction the user types, starting with a slash, that tel
 | "check WCAG", "accessibility audit", "is this page accessible?" | wcag |
 | "fix those", after a report | fix |
 
-In this file, `/guidance <command>` stands for both the space and the colon form. When you suggest a command to the user, write it the way they can type it: if you were started from a colon entry such as `/guidance:review`, suggest `/guidance:fix`, because the space form does not exist in a plugin install.
+In this file, `/guidance <command>` stands for every form. When you suggest a command to the user, write it the way they can type it: the form they used, or `/guidance:fix` if you were started from a colon entry such as `/guidance:review`, because the space form does not exist in a Claude Code plugin install. When you cannot tell, suggest it in plain words ("ask me to fix them").
 
 **Before acting, read the command's file.** It lists the other files it needs.
 

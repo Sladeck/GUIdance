@@ -7,13 +7,25 @@
 
 Design rules with their sources, for coding agents. Set up tokens with `setup`, tune them with `spacing` and `shape`, check your UI with `review` and `wcag`, and clean it up with `fix`. Every rule says where it comes from and when it is fine to break it.
 
-In a Claude Code session:
+**Claude Code**, in a session:
 
 ```
 /plugin install guidance --marketplace Sladeck/GUIdance
 ```
 
-Then run `/guidance:setup` in your project. Works in Claude Code and the Claude apps, and in Codex, ChatGPT, GitHub Copilot, Gemini CLI and other tools that read [Agent Skills](https://agentskills.io). [Install in another tool](#installation).
+**Codex and ChatGPT**, in a terminal, then `/plugins` in Codex to install it:
+
+```bash
+codex plugin marketplace add Sladeck/GUIdance
+```
+
+**GitHub Copilot, Gemini CLI** and other [Agent Skills](https://agentskills.io) tools, in a terminal:
+
+```bash
+git clone --branch release https://github.com/Sladeck/GUIdance.git && mkdir -p ~/.agents/skills && cp -r GUIdance/skills/guidance ~/.agents/skills/
+```
+
+Then run `/guidance:setup` in Claude Code, type `$` and pick GUIdance in Codex, or ask "set up design tokens with GUIdance". [Claude apps, ChatGPT workspaces and updates](#installation).
 
 <img src="docs/before-after.png" alt="A phone booking page before and after one run of /guidance:fix. Before: cards run off the screen, grey text at 2.6:1, a terracotta Book button at 2.9:1 with no focus ring, a filter with no label, day filters unreachable by keyboard, and spots left shown by bar colour only. After: the same layout and brand with each of these fixed, every fix numbered with its rule and WCAG criterion." width="100%">
 

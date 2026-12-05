@@ -32,5 +32,5 @@ Scope is Latin-script interfaces read left to right: see `docs/scope.md`.
 
 - Open them against `main`. Installs come from `release`, which only the maintainer updates when shipping a version.
 - One concern per pull request, or commits that each stand on their own.
-- Leave `version` in `.claude-plugin/plugin.json` alone. The maintainer sets it when merging.
+- Leave `version` alone in both `.claude-plugin/plugin.json` and the root `plugin.json`. The maintainer sets them when merging, to the same number: `tools/check.py` fails when they differ.
 - Say what you checked and what you could not check, such as evals you did not run.
